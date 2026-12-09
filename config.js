@@ -1,2 +1,2 @@
-// Set this to the deployed API URL before publishing the static frontend.
-window.APP_CONFIG = { apiBaseUrl: 'http://localhost:4000/api' };
+// Production API. Set this back to http://localhost:4000/api for local Docker runs.
+window.APP_CONFIG = { apiBaseUrl: 'https://care-guide-notes-api-t2i2.onrender.com/api' };
