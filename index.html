@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f8f6" />
+    <title>Care Guide Notes</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">c</span><span>care guide <b>notes</b></span></a>
+      <div id="session-controls" class="session-controls" hidden><span id="session-label"></span><button id="logout-button" class="button quiet" type="button">Sign out</button></div>
+    </header>
+    <main class="shell">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="auth-view" class="auth-layout">
+        <div class="intro-panel"><p class="eyebrow">A quieter place for your thoughts</p><h1>Keep the notes<br /><em>that matter.</em></h1><p class="intro-copy">Sign in to keep your notes private and in reach. Your account can only see its own notes unless it has administrator access.</p><span class="privacy-note">● Private by default · Secure sign in</span></div>
+        <div class="panel auth-card"><p class="eyebrow">Welcome</p><h2>Get started</h2>
+          <form id="login-form" class="form-stack">
+            <label>Email address<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+            <button class="button primary" type="submit">Sign in <span>→</span></button>
+          </form>
+          <details class="register-details"><summary>New here? Create an account</summary>
+            <form id="register-form" class="form-stack">
+              <label>Your name<input name="name" autocomplete="name" maxlength="80" required /></label>
+              <label>Email address<input name="email" type="email" autocomplete="email" required /></label>
+              <label>Password <small>(10–72 UTF-8 bytes)</small><input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="72" required /></label>
+              <label>Interests <small>(optional, comma separated)</small><input name="interests" placeholder="reading, chess" /></label>
+              <button class="button secondary" type="submit">Create account</button>
+            </form>
+          </details>
+        </div>
+      </section>
+
+      <section id="workspace-view" hidden>
+        <div class="page-heading"><div><p class="eyebrow">Your workspace</p><h1>Your notes, <em>your space.</em></h1></div><span class="privacy-pill">● Private</span></div>
+        <div class="workspace-grid">
+          <section class="panel"><p class="eyebrow">Capture a thought</p><h2>New note</h2>
+            <form id="note-form" class="form-stack">
+              <label>Title<input name="title" maxlength="160" placeholder="A small thought..." required /></label>
+              <label>Note<textarea name="body" rows="7" maxlength="20000" placeholder="Write something worth keeping." required></textarea></label>
+              <button class="button primary" type="submit">Save note <span>→</span></button>
+            </form>
+          </section>
+          <section class="panel"><div class="section-heading"><div><p class="eyebrow">Just for you</p><h2>Your notes</h2></div><span id="notes-count" class="count-label"></span></div><div id="notes-list" class="card-list"></div><div id="notes-pager" class="pager" hidden></div></section>
+        </div>
+
+        <section class="panel posts-panel"><div class="section-heading"><div><p class="eyebrow">Public writing</p><h2>Posts</h2></div><span class="public-pill">Visible to everyone</span></div>
+          <form id="post-form" class="post-form form-stack"><label>Post title<input name="title" maxlength="160" required /></label><label>Post text<textarea name="body" rows="3" maxlength="20000" required></textarea></label><button class="button secondary" type="submit">Publish post</button></form>
+          <div class="public-search"><label>View posts by user ID<input id="post-user-id" placeholder="Paste a user ID" /></label><button id="load-public-posts" class="button quiet" type="button">View public posts</button></div>
+          <div id="posts-list" class="card-list"></div><div id="posts-pager" class="pager" hidden></div>
+        </section>
+
+        <section id="admin-panel" class="admin-panel" hidden><div class="section-heading"><div><p class="eyebrow">Admin tools</p><h2>Manage the workspace</h2></div><span class="admin-pill">Administrator</span></div>
+          <div class="admin-grid">
+            <section class="panel"><div class="section-heading"><div><p class="eyebrow">Accounts</p><h3>Users</h3></div><span id="users-count" class="count-label"></span></div>
+              <form id="admin-user-form" class="form-stack compact-form"><label>Name<input name="name" required /></label><label>Email<input name="email" type="email" required /></label><label>Temporary password<input name="password" type="password" minlength="10" maxlength="72" required /></label><label>Role<select name="role"><option value="user">User</option><option value="admin">Admin</option></select></label><label>Interests <small>(comma separated)</small><input name="interests" /></label><button class="button secondary" type="submit">Add user</button></form>
+              <div id="users-list" class="card-list"></div><div id="users-pager" class="pager" hidden></div>
+            </section>
+            <section class="panel"><div class="section-heading"><div><p class="eyebrow">All accounts</p><h3>Interest groups</h3></div><button id="refresh-groups" class="text-button" type="button">Refresh</button></div><div id="groups-list" class="card-list"></div><div id="groups-pager" class="pager" hidden></div></section>
+            <section class="panel all-notes"><div class="section-heading"><div><p class="eyebrow">Across the team</p><h3>All notes</h3></div><span id="all-notes-count" class="count-label"></span></div><div id="all-notes-list" class="card-list"></div><div id="all-notes-pager" class="pager" hidden></div></section>
+          </div>
+        </section>
+      </section>
+      <footer><span>Care Guide Notes</span><span>Keep what matters close.</span></footer>
+    </main>
+  </body>
+</html>
